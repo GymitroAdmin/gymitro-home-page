@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymOS — Fitness Business Management</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#08090d',
+            panel: '#0d0f14',
+            panel2: '#11131a',
+            lime: '#c8ff00',
+            muted: '#8a8f9b'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            neon: '0 0 45px rgba(200,255,0,.12)',
+            soft: '0 20px 70px rgba(0,0,0,.45)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background:#050609; }
+    .noise {
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(79,0,255,.14), transparent 23%),
+        radial-gradient(circle at 85% 32%, rgba(140,0,255,.12), transparent 22%),
+        radial-gradient(circle at 75% 58%, rgba(0,105,255,.10), transparent 18%);
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+    .glow {
+      filter: blur(42px);
+      opacity:.75;
+    }
+    .glass {
+      background:linear-gradient(145deg, rgba(20,23,31,.94), rgba(10,12,17,.94));
+      border:1px solid rgba(255,255,255,.07);
+    }
+    .lime-border { border-color:rgba(200,255,0,.55); }
+    .device {
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.5);
+    }
+    .tiny { font-size:9px; }
+    .micro { font-size:7px; }
+    .chart-line {
+      fill:none;
+      stroke:#c8ff00;
+      stroke-width:2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .fade-up { animation: fadeUp .7s ease both; }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(18px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-white antialiased">
+  <div class="fixed inset-0 pointer-events-none noise"></div>
+
+  <!-- Header -->
+  <header class="relative z-20 mx-auto max-w-6xl px-5 pt-5">
+    <nav class="glass flex h-14 items-center justify-between rounded-xl px-4 sm:px-6">
+      <a href="#" class="flex items-center gap-2 font-extrabold tracking-tight">
+        <span class="grid h-6 w-6 place-items-center rounded-md bg-lime text-[10px] font-black text-black">G</span>
+        <span>Gym<span class="text-lime">OS</span></span>
+      </a>
+
+      <div class="hidden items-center gap-7 text-[11px] text-zinc-400 md:flex">
+        <a class="transition hover:text-white" href="#features">Features</a>
+        <a class="transition hover:text-white" href="#members">Members</a>
+        <a class="transition hover:text-white" href="#pricing">Pricing</a>
+        <a class="transition hover:text-white" href="#faq">FAQ</a>
+      </div>
+
+      <a href="#pricing" class="rounded-full bg-lime px-4 py-2 text-[10px] font-bold text-black transition hover:scale-105">
+        Get Started
+      </a>
+    </nav>
+  </header>
+
+  <main class="relative z-10 overflow-hidden">
+
+    <!-- Hero -->
+    <section class="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:pt-24">
+      <div class="absolute -left-28 top-20 h-80 w-80 rounded-full bg-blue-600 glow"></div>
+      <div class="absolute -right-24 top-72 h-80 w-80 rounded-full bg-fuchsia-600 glow"></div>
+
+      <div class="relative grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
+        <div class="fade-up max-w-xl">
+          <span class="mb-5 inline-flex rounded-full border border-lime/30 bg-lime/5 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[.18em] text-lime">
+            All-in-one gym management
+          </span>
+          <h1 class="text-4xl font-extrabold leading-[.98] tracking-[-.045em] sm:text-6xl">
+            One Platform to
+            <span class="block">Manage Your</span>
+            <span class="block">Entire Fitness</span>
+            <span class="block">Business.</span>
+          </h1>
+          <p class="mt-5 max-w-md text-xs leading-6 text-zinc-500 sm:text-sm">
+            Manage members, workouts, payments, attendance, rewards and your entire gym operation from one powerful platform.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#pricing" class="rounded-full bg-lime px-5 py-3 text-[10px] font-bold text-black transition hover:scale-105">
+              Start Free Trial
+            </a>
+            <a href="#features" class="rounded-full border border-white/10 px-5 py-3 text-[10px] font-semibold text-white hover:bg-white/5">
+              Explore Features
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero dashboard mockup -->
+        <div class="relative mx-auto w-full max-w-2xl">
+          <div class="absolute -right-5 top-1/3 h-40 w-40 rounded-full bg-blue-600/60 glow"></div>
+          <div class="relative rounded-2xl border border-white/10 bg-[#0b0d12] p-2 shadow-soft">
+            <div class="rounded-xl border border-white/10 bg-[#10131a] p-3">
+              <div class="mb-3 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-lime"></span>
+                  <span class="text-[9px] font-bold">GymOS Dashboard</span>
+                </div>
+                <span class="tiny rounded-md bg-white/5 px-2 py-1 text-zinc-500">Today</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <div class="rounded-lg border border-white/5 bg-[#090b10] p-2">
+                  <p class="micro text-zinc-500">Active Members</p>
+                  <p class="mt-1 text-sm font-bold">2,450</p>
+                  <p class="micro mt-1 text-lime">+12.4%</p>
+                </div>
+                <div class="rounded-lg border border-white/5 bg-[#090b10] p-2">
+                  <p class="micro text-zinc-500">Revenue</p>
+                  <p class="mt-1 text-sm font-bold">$28.4k</p>
+                  <p class="micro mt-1 text-lime">+8.7%</p>
+                </div>
+                <div class="rounded-lg border border-white/5 bg-[#090b10] p-2">
+                  <p class="micro text-zinc-500">Retention</p>
+                  <p class="mt-1 text-sm font-bold">94.8%</p>
+                  <p class="micro mt-1 text-lime">Excellent</p>
+                </div>
+              </div>
+
+              <div class="mt-2 grid gap-2 sm:grid-cols-[1.45fr_.7fr]">
+                <div class="rounded-lg border border-white/5 bg-[#090b10] p-3">
+                  <div class="flex justify-between">
+                    <div>
+                      <p class="micro text-zinc-500">Revenue overview</p>
+                      <p class="mt-1 text-base font-bold">$84,240</p>
+                    </div>
+                    <span class="micro text-lime">+14.2%</span>
+                  </div>
+                  <svg viewBox="0 0 500 150" class="mt-5 h-24 w-full">
+                    <path d="M0 122 C45 112, 65 126, 105 92 S160 108, 200 72 S255 93, 290 48 S350 68, 390 28 S445 50, 500 12" class="chart-line"/>
+                    <path d="M0 122 C45 112, 65 126, 105 92 S160 108, 200 72 S255 93, 290 48 S350 68, 390 28 S445 50, 500 12 L500 150 L0 150 Z" fill="rgba(200,255,0,.05)"/>
+                  </svg>
+                </div>
+                <div class="rounded-lg border border-white/5 bg-[#090b10] p-3">
+                  <p class="micro text-zinc-500">Attendance</p>
+                  <p class="mt-1 text-xl font-bold">86%</p>
+                  <div class="mx-auto mt-3 grid h-16 w-16 place-items-center rounded-full border-[7px] border-lime/20 border-t-lime border-r-lime">
+                    <span class="text-xs font-bold">86%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- phone -->
+          <div class="device absolute -bottom-9 -right-3 w-24 rounded-[18px] border border-white/15 bg-[#171a20] p-1.5 sm:-right-8 sm:w-32">
+            <div class="rounded-[14px] bg-[#080a0d] p-2">
+              <div class="mx-auto mb-2 h-1 w-8 rounded-full bg-white/15"></div>
+              <div class="rounded-lg bg-gradient-to-b from-lime/20 to-transparent p-2">
+                <div class="text-[6px] text-zinc-500">YOUR PROGRESS</div>
+                <div class="mt-1 text-lg font-bold text-lime">82%</div>
+                <div class="mt-3 h-10 rounded bg-white/5"></div>
+              </div>
+              <div class="mt-2 grid grid-cols-2 gap-1">
+                <div class="h-8 rounded bg-white/5"></div>
+                <div class="h-8 rounded bg-white/5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-16 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div class="glass rounded-xl p-4"><p class="text-xl font-bold text-lime">50+</p><p class="mt-1 text-[9px] text-zinc-500">Powerful features</p></div>
+        <div class="glass rounded-xl p-4"><p class="text-xl font-bold text-lime">10,000+</p><p class="mt-1 text-[9px] text-zinc-500">Members managed</p></div>
+        <div class="glass rounded-xl p-4"><p class="text-xl font-bold text-lime">99.9%</p><p class="mt-1 text-[9px] text-zinc-500">Platform uptime</p></div>
+        <div class="glass rounded-xl p-4"><p class="text-xl font-bold text-lime">1M+</p><p class="mt-1 text-[9px] text-zinc-500">Workouts tracked</p></div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="relative mx-auto max-w-6xl px-5 py-20">
+      <div class="mb-8">
+        <span class="text-[9px] font-bold uppercase tracking-[.2em] text-lime">Everything you need</span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Everything Your Gym Needs</h2>
+        <p class="mt-2 max-w-xl text-xs leading-5 text-zinc-500">One connected system to simplify operations, improve member engagement and grow your fitness business.</p>
+      </div>
+
+      <div class="grid gap-2 sm:grid-cols-2">
+        <div class="glass rounded-xl p-5 transition hover:-translate-y-1 hover:border-lime/20">
+          <span class="grid h-7 w-7 place-items-center rounded-md bg-lime text-xs font-black text-black">M</span>
+          <h3 class="mt-4 text-sm font-bold">Membership Management</h3>
+          <p class="mt-2 text-[10px] leading-5 text-zinc-500">Manage plans, renewals, upgrades, expirations and member profiles effortlessly.</p>
+        </div>
+        <div class="glass rounded-xl p-5 transition hover:-translate-y-1 hover:border-lime/20">
+          <span class="grid h-7 w-7 place-items-center rounded-md bg-lime text-xs font-black text-black">A</span>
+          <h3 class="mt-4 text-sm font-bold">Member Mobile App</h3>
+          <p class="mt-2 text-[10px] leading-5 text-zinc-500">Give members a branded app for workouts, progress, subscriptions and updates.</p>
+        </div>
+        <div class="glass rounded-xl p-5 transition hover:-translate-y-1 hover:border-lime/20">
+          <span class="grid h-7 w-7 place-items-center rounded-md bg-lime text-xs font-black text-black">W</span>
+          <h3 class="mt-4 text-sm font-bold">Workout Management</h3>
+          <p class="mt-2 text-[10px] leading-5 text-zinc-500">Build personalized workout plans and keep every member on track.</p>
+        </div>
+        <div class="glass rounded-xl p-5 transition hover:-translate-y-1 hover:border-lime/20">
+          <span class="grid h-7 w-7 place-items-center rounded-md bg-lime text-xs font-black text-black">P</span>
+          <h3 class="mt-4 text-sm font-bold">Diet Management</h3>
+          <p class="mt-2 text-[10px] leading-5 text-zinc-500">Create nutrition plans, assign meals and keep member goals organized.</p>
+        </div>
+        <div class="glass rounded-xl p-5 transition hover:-translate-y-1 hover:border-lime/20">
+          <span class="grid h-7 w-7 place-items-center rounded-md bg-lime text-xs font-black text-black">✓</span>
+          <h3 class="mt-4 text-sm font-bold">Attendance</h3>
+          <p class="mt-2 text-[10px] leading-5 text-zinc-500">Track daily check-ins, attendance patterns and member activity.</p>
+        </div>
+        <div class="glass rounded-xl p-5 transition hover:-translate-y-1 hover:border-lime/20">
+          <span class="grid h-7 w-7 place-items-center rounded-md bg-lime text-xs font-black text-black">R</span>
+          <h3 class="mt-4 text-sm font-bold">Rewards & Referrals</h3>
+          <p class="mt-2 text-[10px] leading-5 text-zinc-500">Turn referrals and engagement into points that keep members coming back.</p>
+        </div>
+        <div class="glass rounded-xl p-5 transition hover:-translate-y-1 hover:border-lime/20">
+          <span class="grid h-7 w-7 place-items-center rounded-md bg-lime text-xs font-black text-black">N</span>
+          <h3 class="mt-4 text-sm font-bold">Admin Notifications</h3>
+          <p class="mt-2 text-[10px] leading-5 text-zinc-500">Send announcements, reminders and important updates instantly.</p>
+        </div>
+        <div class="glass rounded-xl p-5 transition hover:-translate-y-1 hover:border-lime/20">
+          <span class="grid h-7 w-7 place-items-center rounded-md bg-lime text-xs font-black text-black">D</span>
+          <h3 class="mt-4 text-sm font-bold">Analytics Dashboard</h3>
+          <p class="mt-2 text-[10px] leading-5 text-zinc-500">See revenue, retention, attendance and business performance at a glance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Member engagement -->
+    <section id="members" class="relative border-y border-white/5 bg-[#080a0e]">
+      <div class="mx-auto max-w-6xl px-5 py-16">
+        <div class="text-center">
+          <span class="text-[9px] font-bold uppercase tracking-[.2em] text-lime">Member experience</span>
+          <h2 class="mt-2 text-2xl font-extrabold sm:text-3xl">Keep members engaged every day</h2>
+          <p class="mx-auto mt-2 max-w-md text-xs leading-5 text-zinc-500">The GymOS member app gives people everything they need to stay consistent.</p>
+        </div>
+
+        <div class="relative mx-auto mt-12 flex max-w-2xl items-end justify-center">
+          <div class="absolute h-48 w-48 rounded-full bg-blue-700 glow"></div>
+          <div class="device relative z-10 w-36 -rotate-6 rounded-[22px] border border-white/15 bg-[#17191e] p-2">
+            <div class="rounded-[17px] bg-[#0b0d11] p-2">
+              <div class="h-1 w-8 rounded-full bg-white/10 mx-auto"></div>
+              <div class="mt-4 text-[7px] text-zinc-500">Good morning</div>
+              <div class="text-xs font-bold">Alex 👋</div>
+              <div class="mt-3 rounded-lg bg-lime/10 p-3"><span class="text-[7px] text-zinc-500">Weekly goal</span><div class="mt-1 text-lg font-bold text-lime">82%</div></div>
+              <div class="mt-2 grid grid-cols-2 gap-1"><div class="h-14 rounded bg-white/5"></div><div class="h-14 rounded bg-white/5"></div></div>
+            </div>
+          </div>
+          <div class="device relative z-20 -ml-8 w-40 rounded-[22px] border border-white/15 bg-[#17191e] p-2">
+            <div class="rounded-[17px] bg-[#0b0d11] p-2">
+              <div class="h-1 w-8 rounded-full bg-white/10 mx-auto"></div>
+              <div class="mt-4 flex justify-between"><span class="text-[7px] text-zinc-500">Workout</span><span class="text-[7px] text-lime">Today</span></div>
+              <div class="mt-3 rounded-lg bg-white/5 p-2"><div class="h-2 w-16 rounded bg-white/10"></div><div class="mt-2 h-12 rounded bg-gradient-to-br from-lime/20 to-transparent"></div></div>
+              <div class="mt-2 h-20 rounded bg-white/5"></div>
+            </div>
+          </div>
+          <div class="device relative z-30 -ml-8 w-36 rotate-6 rounded-[22px] border border-lime/30 bg-[#17191e] p-2">
+            <div class="rounded-[17px] bg-[#0b0d11] p-2">
+              <div class="h-1 w-8 rounded-full bg-white/10 mx-auto"></div>
+              <div class="mt-4 text-[7px] text-zinc-500">Rewards</div>
+              <div class="mt-2 text-2xl font-bold text-lime">2,450</div>
+              <div class="mt-1 text-[7px] text-zinc-600">points available</div>
+              <div class="mt-4 h-16 rounded bg-lime/10"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin -->
+    <section class="mx-auto max-w-6xl px-5 py-20">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <span class="text-[9px] font-bold uppercase tracking-[.2em] text-lime">Powerful control</span>
+          <h2 class="mt-3 text-3xl font-extrabold leading-tight">Powerful Admin<br>Control at Your<br>Fingertips</h2>
+          <p class="mt-4 max-w-md text-xs leading-6 text-zinc-500">Run your gym from a single command center. Monitor performance, manage members and make smarter decisions with real-time insights.</p>
+          <a href="#pricing" class="mt-6 inline-flex rounded-full border border-white/10 px-5 py-3 text-[10px] font-semibold hover:bg-white/5">Explore Dashboard</a>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -right-12 -top-10 h-40 w-40 rounded-full bg-green-600/20 glow"></div>
+          <div class="relative rounded-xl border border-white/10 bg-[#0c0f13] p-2 shadow-soft">
+            <div class="rounded-lg bg-[#10151a] p-3">
+              <div class="flex justify-between"><span class="text-[8px] font-bold">Business Analytics</span><span class="text-[7px] text-lime">Live</span></div>
+              <div class="mt-3 grid grid-cols-4 gap-1.5">
+                <div class="rounded bg-black/30 p-2"><span class="micro text-zinc-600">Sales</span><p class="text-[10px] font-bold">$18.4k</p></div>
+                <div class="rounded bg-black/30 p-2"><span class="micro text-zinc-600">Members</span><p class="text-[10px] font-bold">2,450</p></div>
+                <div class="rounded bg-black/30 p-2"><span class="micro text-zinc-600">Visits</span><p class="text-[10px] font-bold">8,920</p></div>
+                <div class="rounded bg-black/30 p-2"><span class="micro text-zinc-600">Churn</span><p class="text-[10px] font-bold">2.1%</p></div>
+              </div>
+              <div class="mt-2 h-40 rounded bg-black/20 p-3">
+                <svg viewBox="0 0 500 180" class="h-full w-full">
+                  <path d="M0 145 L60 125 L105 137 L150 96 L205 110 L260 68 L315 80 L365 44 L420 60 L500 20" class="chart-line"/>
+                  <path d="M0 145 L60 125 L105 137 L150 96 L205 110 L260 68 L315 80 L365 44 L420 60 L500 20 L500 180 L0 180Z" fill="rgba(200,255,0,.04)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rewards -->
+    <section class="relative border-y border-white/5 bg-[#080a0e]">
+      <div class="mx-auto max-w-6xl px-5 py-20">
+        <div class="grid items-center gap-12 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <span class="text-[9px] font-bold uppercase tracking-[.2em] text-lime">Member retention</span>
+            <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Gamified Rewards That Keep Members Coming Back</h2>
+            <p class="mt-4 text-xs leading-6 text-zinc-500">Turn everyday engagement into a habit. Reward check-ins, referrals, milestones and achievements.</p>
+            <ul class="mt-6 space-y-3 text-[10px] text-zinc-400">
+              <li>✓ Reward every meaningful action</li>
+              <li>✓ Build custom achievement milestones</li>
+              <li>✓ Encourage member referrals</li>
+              <li>✓ Increase long-term retention</li>
+            </ul>
+          </div>
+
+          <div class="relative">
+            <div class="absolute right-0 top-1/2 h-48 w-48 rounded-full bg-blue-700 glow"></div>
+            <div class="relative grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div class="glass rounded-xl p-4"><div class="text-lg">🏆</div><p class="mt-3 text-lg font-bold">2,450</p><p class="text-[8px] text-zinc-500">Total points</p></div>
+              <div class="glass rounded-xl p-4"><div class="text-lg">🔥</div><p class="mt-3 text-lg font-bold">12</p><p class="text-[8px] text-zinc-500">Day streak</p></div>
+              <div class="glass rounded-xl p-4"><div class="text-lg">★</div><p class="mt-3 text-lg font-bold">18</p><p class="text-[8px] text-zinc-500">Badges</p></div>
+              <div class="glass rounded-xl p-4"><div class="text-lg">↗</div><p class="mt-3 text-lg font-bold">24</p><p class="text-[8px] text-zinc-500">Referrals</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pocket app -->
+    <section class="mx-auto max-w-6xl px-5 py-20">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <span class="text-[9px] font-bold uppercase tracking-[.2em] text-lime">Member mobile app</span>
+          <h2 class="mt-3 text-3xl font-extrabold leading-tight">Everything Your Members Need, Right in Their Pocket.</h2>
+          <p class="mt-4 text-xs leading-6 text-zinc-500">Workouts, diet plans, attendance, rewards, subscriptions and announcements — all inside one beautiful mobile experience.</p>
+          <div class="mt-6 grid max-w-md grid-cols-2 gap-3 text-[10px] text-zinc-400">
+            <div>✓ Workout tracking</div><div>✓ Diet plans</div>
+            <div>✓ Progress analytics</div><div>✓ Membership renewal</div>
+            <div>✓ Reward points</div><div>✓ Push notifications</div>
+          </div>
+          <a href="#pricing" class="mt-7 inline-flex rounded-full border border-white/10 px-5 py-3 text-[10px] font-semibold hover:bg-white/5">See Member App</a>
+        </div>
+
+        <div class="flex justify-center">
+          <div class="relative w-52 rounded-[32px] border border-lime/30 bg-[#171b1d] p-2 shadow-neon">
+            <div class="rounded-[25px] bg-[#090c0e] p-3">
+              <div class="mx-auto h-1 w-10 rounded-full bg-white/10"></div>
+              <div class="mt-5 flex items-center justify-between"><span class="text-[8px] text-zinc-500">Dashboard</span><span class="text-[8px] text-lime">•••</span></div>
+              <div class="mt-3 rounded-xl bg-gradient-to-br from-lime/20 to-transparent p-4"><p class="text-[8px] text-zinc-500">Current streak</p><p class="mt-1 text-2xl font-bold">12 days</p><div class="mt-3 h-1.5 rounded-full bg-white/10"><div class="h-full w-4/5 rounded-full bg-lime"></div></div></div>
+              <div class="mt-3 grid grid-cols-2 gap-2">
+                <div class="h-20 rounded-xl bg-white/5 p-2"><span class="text-[7px] text-zinc-600">Workouts</span><p class="mt-2 text-sm font-bold">24</p></div>
+                <div class="h-20 rounded-xl bg-white/5 p-2"><span class="text-[7px] text-zinc-600">Points</span><p class="mt-2 text-sm font-bold text-lime">2,450</p></div>
+              </div>
+              <div class="mt-3 h-28 rounded-xl bg-white/5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="border-y border-white/5 bg-[#080a0e]">
+      <div class="mx-auto max-w-6xl px-5 py-20">
+        <div class="text-center">
+          <span class="text-[9px] font-bold uppercase tracking-[.2em] text-lime">Simple pricing</span>
+          <h2 class="mt-2 text-3xl font-extrabold">Simple, Transparent Pricing</h2>
+          <p class="mx-auto mt-2 max-w-md text-xs leading-5 text-zinc-500">Choose the plan that fits your gym today and upgrade as you grow.</p>
+        </div>
+
+        <div class="mx-auto mt-10 grid max-w-4xl gap-3 md:grid-cols-3">
+          <div class="glass rounded-xl p-6">
+            <p class="text-[9px] text-zinc-500">Starter</p>
+            <div class="mt-2 text-3xl font-extrabold">$49<span class="text-xs font-normal text-zinc-600">/mo</span></div>
+            <p class="mt-2 text-[9px] text-zinc-500">For small fitness businesses.</p>
+            <ul class="mt-6 space-y-3 text-[9px] text-zinc-400">
+              <li>✓ Up to 250 members</li><li>✓ Membership management</li><li>✓ Attendance tracking</li><li>✓ Basic analytics</li><li>✓ Member app</li>
+            </ul>
+            <a href="#" class="mt-7 block rounded-full border border-white/10 py-3 text-center text-[10px] font-semibold hover:bg-white/5">Get Started</a>
+          </div>
+
+          <div class="rounded-xl border border-lime/60 bg-[#10130f] p-6 shadow-neon">
+            <div class="flex items-center justify-between"><p class="text-[9px] text-lime">Professional</p><span class="rounded-full bg-lime px-2 py-1 text-[7px] font-bold text-black">Popular</span></div>
+            <div class="mt-2 text-3xl font-extrabold">$99<span class="text-xs font-normal text-zinc-600">/mo</span></div>
+            <p class="mt-2 text-[9px] text-zinc-500">For growing gyms and studios.</p>
+            <ul class="mt-6 space-y-3 text-[9px] text-zinc-400">
+              <li>✓ Unlimited members</li><li>✓ Advanced analytics</li><li>✓ Rewards & referrals</li><li>✓ Diet & workout plans</li><li>✓ Priority support</li>
+            </ul>
+            <a href="#" class="mt-7 block rounded-full bg-lime py-3 text-center text-[10px] font-bold text-black">Start Free Trial</a>
+          </div>
+
+          <div class="glass rounded-xl p-6">
+            <p class="text-[9px] text-zinc-500">Enterprise</p>
+            <div class="mt-2 text-3xl font-extrabold">Custom</div>
+            <p class="mt-2 text-[9px] text-zinc-500">For multi-location businesses.</p>
+            <ul class="mt-6 space-y-3 text-[9px] text-zinc-400">
+              <li>✓ Multiple locations</li><li>✓ Custom integrations</li><li>✓ Dedicated support</li><li>✓ Advanced permissions</li><li>✓ Custom onboarding</li>
+            </ul>
+            <a href="#" class="mt-7 block rounded-full border border-white/10 py-3 text-center text-[10px] font-semibold hover:bg-white/5">Talk to Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="mx-auto max-w-6xl px-5 py-20">
+      <div class="text-center">
+        <span class="text-[9px] font-bold uppercase tracking-[.2em] text-lime">Testimonials</span>
+        <h2 class="mt-2 text-3xl font-extrabold">Loved by Gym Owners</h2>
+      </div>
+
+      <div class="mt-10 grid gap-3 md:grid-cols-3">
+        <article class="glass rounded-xl p-5">
+          <div class="text-[9px] text-lime">★★★★★</div>
+          <p class="mt-4 text-[10px] leading-5 text-zinc-400">“GymOS replaced three different tools for us. Our staff spends less time on admin and more time helping members.”</p>
+          <div class="mt-5 flex items-center gap-2"><div class="grid h-7 w-7 place-items-center rounded-full bg-zinc-700 text-[9px]">AM</div><div><p class="text-[9px] font-semibold">Alex Morgan</p><p class="text-[8px] text-zinc-600">Gym Owner</p></div></div>
+        </article>
+        <article class="glass rounded-xl p-5">
+          <div class="text-[9px] text-lime">★★★★★</div>
+          <p class="mt-4 text-[10px] leading-5 text-zinc-400">“The member app changed everything. Attendance is up and our members actually use the rewards system.”</p>
+          <div class="mt-5 flex items-center gap-2"><div class="grid h-7 w-7 place-items-center rounded-full bg-zinc-700 text-[9px]">JS</div><div><p class="text-[9px] font-semibold">Jordan Smith</p><p class="text-[8px] text-zinc-600">Studio Owner</p></div></div>
+        </article>
+        <article class="glass rounded-xl p-5">
+          <div class="text-[9px] text-lime">★★★★★</div>
+          <p class="mt-4 text-[10px] leading-5 text-zinc-400">“Clean, fast and incredibly easy for our team. We finally have a clear picture of how the business is performing.”</p>
+          <div class="mt-5 flex items-center gap-2"><div class="grid h-7 w-7 place-items-center rounded-full bg-zinc-700 text-[9px]">PR</div><div><p class="text-[9px] font-semibold">Priya Rao</p><p class="text-[8px] text-zinc-600">Fitness Director</p></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-3xl px-5 py-16">
+      <div class="text-center">
+        <span class="text-[9px] font-bold uppercase tracking-[.2em] text-lime">FAQ</span>
+        <h2 class="mt-2 text-3xl font-extrabold">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold">Can I try GymOS for free?<span class="text-lg text-zinc-500 transition group-open:rotate-45">+</span></summary>
+          <p class="mt-3 max-w-2xl text-[10px] leading-5 text-zinc-500">Yes. Start with a free trial and explore the platform before choosing a plan.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold">Can I import my existing members?<span class="text-lg text-zinc-500 transition group-open:rotate-45">+</span></summary>
+          <p class="mt-3 max-w-2xl text-[10px] leading-5 text-zinc-500">Yes. Existing member data can be imported during onboarding.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold">Is the mobile app included?<span class="text-lg text-zinc-500 transition group-open:rotate-45">+</span></summary>
+          <p class="mt-3 max-w-2xl text-[10px] leading-5 text-zinc-500">The member mobile experience is included with the supported GymOS plans.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold">Can I manage multiple locations?<span class="text-lg text-zinc-500 transition group-open:rotate-45">+</span></summary>
+          <p class="mt-3 max-w-2xl text-[10px] leading-5 text-zinc-500">Yes. Enterprise plans are designed for multi-location fitness businesses.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold">How quickly can I get started?<span class="text-lg text-zinc-500 transition group-open:rotate-45">+</span></summary>
+          <p class="mt-3 max-w-2xl text-[10px] leading-5 text-zinc-500">Most gyms can start configuring their workspace immediately after signing up.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="mx-auto max-w-6xl px-5 pb-20 pt-8">
+      <div class="relative overflow-hidden rounded-2xl border border-lime/20 bg-gradient-to-br from-[#14171c] to-[#0b0c10] px-6 py-14 text-center">
+        <div class="absolute left-1/2 top-0 h-48 w-48 -translate-x-1/2 rounded-full bg-purple-600/20 glow"></div>
+        <div class="relative">
+          <span class="text-[9px] font-bold uppercase tracking-[.2em] text-lime">Get started</span>
+          <h2 class="mx-auto mt-3 max-w-lg text-3xl font-extrabold leading-tight">Ready to Modernize Your Fitness Business?</h2>
+          <p class="mx-auto mt-3 max-w-md text-xs leading-5 text-zinc-500">Everything you need to run a smarter, more engaging and more profitable gym.</p>
+          <div class="mt-7 flex justify-center gap-3">
+            <a href="#pricing" class="rounded-full bg-lime px-5 py-3 text-[10px] font-bold text-black">Start Free Trial</a>
+            <a href="#" class="rounded-full border border-white/10 px-5 py-3 text-[10px] font-semibold">Book a Demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 bg-[#030405]">
+    <div class="mx-auto max-w-6xl px-5 py-12">
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div>
+          <a href="#" class="flex items-center gap-2 font-extrabold"><span class="grid h-6 w-6 place-items-center rounded-md bg-lime text-[10px] font-black text-black">G</span>Gym<span class="text-lime">OS</span></a>
+          <p class="mt-4 max-w-xs text-[10px] leading-5 text-zinc-600">The modern operating system for fitness businesses that want to grow.</p>
+        </div>
+        <div><p class="text-[9px] font-bold uppercase tracking-widest">Platform</p><div class="mt-4 space-y-3 text-[9px] text-zinc-600"><a href="#features" class="block hover:text-white">Features</a><a href="#members" class="block hover:text-white">Member App</a><a href="#pricing" class="block hover:text-white">Pricing</a></div></div>
+        <div><p class="text-[9px] font-bold uppercase tracking-widest">Company</p><div class="mt-4 space-y-3 text-[9px] text-zinc-600"><a href="#" class="block hover:text-white">About</a><a href="#" class="block hover:text-white">Contact</a><a href="#" class="block hover:text-white">Privacy</a></div></div>
+        <div><p class="text-[9px] font-bold uppercase tracking-widest">Social</p><div class="mt-4 flex gap-2"><a href="#" class="grid h-7 w-7 place-items-center rounded-full border border-white/10 text-[9px]">X</a><a href="#" class="grid h-7 w-7 place-items-center rounded-full border border-white/10 text-[9px]">in</a><a href="#" class="grid h-7 w-7 place-items-center rounded-full border border-white/10 text-[9px]">ig</a></div></div>
+      </div>
+      <div class="mt-10 flex flex-col gap-2 border-t border-white/5 pt-5 text-[8px] text-zinc-700 sm:flex-row sm:justify-between"><span>© 2026 GymOS. All rights reserved.</span><span>Built for modern fitness businesses.</span></div>
+    </div>
+  </footer>
+</body>
+</html>
